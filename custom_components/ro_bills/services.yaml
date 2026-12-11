@@ -1,0 +1,192 @@
+refresh_all:
+  name: Refresh all providers
+  description: Poll all configured RO Bills providers and email inboxes immediately.
+
+mark_bill_paid:
+  name: Mark bill paid or unpaid
+  description: Record local payment state for a bill in the RO Bills ledger.
+  fields:
+    bill_key:
+      name: Bill key
+      description: Unique key of the bill (e.g., vodafone:12345:VDF9988).
+      required: true
+      selector:
+        text:
+    paid:
+      name: Paid
+      description: Set true to mark paid, false to mark unpaid.
+      default: true
+      selector:
+        boolean:
+    payment_reference:
+      name: Payment reference
+      description: Optional bank/card transaction reference.
+      selector:
+        text:
+    paid_amount:
+      name: Paid amount
+      description: Optional paid amount override.
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: 0.01
+          mode: box
+
+add_manual_bill:
+  name: Add manual bill
+  description: Create a local bill or insurance installment in the RO Bills ledger.
+  fields:
+    provider:
+      name: Provider
+      required: true
+      default: manual
+      selector:
+        select:
+          options:
+            - label: Manual / Other
+              value: manual
+            - label: Orange România
+              value: orange
+            - label: Vodafone România
+              value: vodafone
+            - label: Digi România
+              value: digi
+            - label: RETIM
+              value: retim
+            - label: Hidroelectrica
+              value: hidroelectrica
+            - label: NN Asigurări / Pensii
+              value: nn
+            - label: Allianz-Țiriac
+              value: allianz_tiriac
+    title:
+      name: Bill title
+      required: true
+      selector:
+        text:
+    amount:
+      name: Amount
+      required: true
+      selector:
+        number:
+          min: 0.01
+          max: 100000
+          step: 0.01
+          mode: box
+    currency:
+      name: Currency
+      default: RON
+      selector:
+        select:
+          options:
+            - RON
+            - EUR
+    invoice_id:
+      name: Invoice or policy number
+      selector:
+        text:
+    contract_id:
+      name: Contract / client code
+      selector:
+        text:
+    account_id:
+      name: Account ID
+      selector:
+        text:
+    account_label:
+      name: Account label
+      selector:
+        text:
+    due_date:
+      name: Due date
+      selector:
+        date:
+    issue_date:
+      name: Issue date
+      selector:
+        date:
+    iban:
+      name: IBAN
+      selector:
+        text:
+    beneficiary:
+      name: Beneficiary
+      selector:
+        text:
+    payment_url:
+      name: Payment URL
+      selector:
+        text:
+
+delete_bill:
+  name: Delete bill
+  description: Remove a bill from the local RO Bills ledger.
+  fields:
+    bill_key:
+      name: Bill key
+      required: true
+      selector:
+        text:
+
+update_payment_profile:
+  name: Update provider payment profile
+  description: Configure default IBAN, beneficiary, payment portal URL, or reference template for a provider.
+  fields:
+    provider:
+      name: Provider
+      required: true
+      selector:
+        select:
+          options:
+            - label: Orange România
+              value: orange
+            - label: Vodafone România
+              value: vodafone
+            - label: Digi România
+              value: digi
+            - label: RETIM
+              value: retim
+            - label: Hidroelectrica
+              value: hidroelectrica
+            - label: NN Asigurări / Pensii
+              value: nn
+            - label: Allianz-Țiriac
+              value: allianz_tiriac
+            - label: Manual / Other
+              value: manual
+    iban:
+      name: IBAN
+      selector:
+        text:
+    beneficiary:
+      name: Beneficiary
+      selector:
+        text:
+    payment_url:
+      name: Payment portal URL
+      selector:
+        text:
+    reference_template:
+      name: Payment reference template
+      selector:
+        text:
+
+submit_hidroelectrica_reading:
+  name: Submit Hidroelectrica meter reading
+  description: Submit a self-meter reading to Hidroelectrica for a contract account.
+  fields:
+    account_id:
+      name: Contract account ID (UAN)
+      required: true
+      selector:
+        text:
+    reading:
+      name: Meter reading (kWh)
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 9999999
+          step: 1
+          mode: box

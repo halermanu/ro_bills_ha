@@ -1,0 +1,136 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add RO Bills Account",
+        "description": "Choose what you want to add to RO Bills.",
+        "menu_options": {
+          "hub": "RO Bills Hub (Global totals, notifications & Pago shortcut)",
+          "direct_provider": "Direct Provider (Hidroelectrica, Orange, Digi, RETIM)",
+          "email_imap": "Email Invoice Collector (Vodafone, NN, Allianz-Țiriac via IMAP)",
+          "manual_provider": "Manual / Custom Bills Account"
+        }
+      },
+      "hub": {
+        "title": "Configure RO Bills Hub",
+        "description": "Centralize balances across all accounts and configure reminders.",
+        "data": {
+          "notify_service": "Notification service (e.g. persistent_notification.create or notify.mobile_app_phone)",
+          "due_reminder_days": "Due date reminder lead time (days)",
+          "enable_pago_shortcut": "Show Pago payment shortcut in Pay Bill modal"
+        }
+      },
+      "direct_provider": {
+        "title": "Connect Direct Provider",
+        "description": "Sign in to your Romanian provider account. Digi supports interactive 2FA.",
+        "data": {
+          "provider": "Provider",
+          "username": "Email / Username",
+          "password": "Password",
+          "account_name": "Friendly account label (optional)",
+          "scan_interval_hours": "Polling interval (hours)",
+          "hidro_verify_ssl": "Verify SSL certificate (Hidroelectrica)"
+        }
+      },
+      "digi_2fa_method": {
+        "title": "Digi Two-Factor Verification",
+        "description": "Select how you want to receive your Digi verification code.",
+        "data": {
+          "method_target": "Verification channel"
+        }
+      },
+      "digi_2fa_code": {
+        "title": "Enter Digi 2FA Code",
+        "description": "Enter the verification code sent by Digi.",
+        "data": {
+          "code": "Verification code"
+        }
+      },
+      "digi_address": {
+        "title": "Select Digi Billing Address",
+        "description": "Choose the billing address for this Digi account.",
+        "data": {
+          "address_id": "Billing address"
+        }
+      },
+      "email_imap": {
+        "title": "Configure Email Invoice Collector (IMAP)",
+        "description": "Automatically parse Vodafone, NN, Allianz-Țiriac and other Romanian invoices from your inbox. For Gmail, use an App Password.",
+        "data": {
+          "imap_preset": "Email provider preset",
+          "imap_host": "IMAP host",
+          "imap_port": "IMAP port",
+          "username": "Email address",
+          "password": "Password / App Password",
+          "imap_folder": "Mailbox folder",
+          "imap_lookback_days": "Lookback window (days)",
+          "imap_providers": "Providers to parse from email",
+          "scan_interval_hours": "Polling interval (hours)"
+        }
+      },
+      "manual_provider": {
+        "title": "Add Manual Bills Account",
+        "description": "Create a local-only container for bills and policies added from the dashboard.",
+        "data": {
+          "account_name": "Account name"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Account",
+        "description": "Your provider session expired. Re-enter credentials to restore syncing.",
+        "data": {
+          "username": "Email / Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials.",
+      "cannot_connect": "Unable to connect to the provider.",
+      "unknown": "Unexpected error while validating account.",
+      "digi_2fa_send_failed": "Failed to send Digi verification code.",
+      "invalid_2fa_code": "Invalid verification code.",
+      "imap_host_required": "IMAP host is required."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "hub_already_configured": "RO Bills Hub is already configured.",
+      "digi_2fa_unavailable": "Could not initialize Digi 2FA verification.",
+      "reauth_entry_missing": "Configuration entry not found.",
+      "reauth_successful": "Re-authentication succeeded."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RO Bills Options",
+        "description": "Adjust polling, credentials, IMAP settings, or payment details.",
+        "data": {
+          "notify_service": "Notification service",
+          "due_reminder_days": "Due date reminder lead time (days)",
+          "enable_pago_shortcut": "Show Pago payment shortcut",
+          "scan_interval_hours": "Polling interval (hours)",
+          "password": "New password (leave blank to keep current)",
+          "iban": "Default IBAN (for bank transfer QR)",
+          "beneficiary": "Default beneficiary name",
+          "payment_url": "Default payment portal URL",
+          "payment_ref_template": "Payment reference template",
+          "hidro_verify_ssl": "Verify SSL certificate (Hidroelectrica)",
+          "digi_history_limit": "Digi invoice history limit per address",
+          "orange_client_id": "Orange OAuth Client ID override (optional)",
+          "orange_client_secret": "Orange OAuth Client Secret override (optional)",
+          "orange_app_version": "Orange App Version header override (optional)",
+          "imap_host": "IMAP host",
+          "imap_port": "IMAP port",
+          "imap_folder": "Mailbox folder",
+          "imap_lookback_days": "Lookback window (days)",
+          "imap_providers": "Providers to parse from email",
+          "account_name": "Account name"
+        }
+      }
+    },
+    "error": {
+      "invalid_iban": "Invalid IBAN checksum or format."
+    }
+  }
+}

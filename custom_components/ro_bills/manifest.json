@@ -1,0 +1,13 @@
+{
+  "domain": "ro_bills",
+  "name": "RO Bills",
+  "version": "1.0.0",
+  "documentation": "https://github.com/halermanu/ro_bills_ha",
+  "issue_tracker": "https://github.com/halermanu/ro_bills_ha/issues",
+  "codeowners": ["@halermanu"],
+  "config_flow": true,
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": ["pypdf>=5.0.0", "segno>=1.6.1"],
+  "loggers": ["custom_components.ro_bills"]
+}

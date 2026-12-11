@@ -1,0 +1,136 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaugă cont RO Bills",
+        "description": "Alege tipul de cont sau sursă de facturi.",
+        "menu_options": {
+          "hub": "RO Bills Hub (Totaluri globale, notificări și scurtătură Pago)",
+          "direct_provider": "Furnizor Direct (Hidroelectrica, Orange, Digi, RETIM)",
+          "email_imap": "Colector Email Facturi (Vodafone, NN, Allianz-Țiriac prin IMAP)",
+          "manual_provider": "Cont Facturi Manuale / Personalizate"
+        }
+      },
+      "hub": {
+        "title": "Configurare RO Bills Hub",
+        "description": "Centralizează soldurile din toate conturile și configurează alertele de scadență.",
+        "data": {
+          "notify_service": "Serviciu de notificări (ex. persistent_notification.create sau notify.mobile_app_telefon)",
+          "due_reminder_days": "Notificare înainte de scadență (zile)",
+          "enable_pago_shortcut": "Afișează butonul Pago în fereastra de plată"
+        }
+      },
+      "direct_provider": {
+        "title": "Conectare Furnizor Direct",
+        "description": "Autentifică-te în contul furnizorului. Digi suportă 2FA interactiv.",
+        "data": {
+          "provider": "Furnizor",
+          "username": "Email / Utilizator",
+          "password": "Parolă",
+          "account_name": "Etichetă cont (opțional)",
+          "scan_interval_hours": "Interval actualizare (ore)",
+          "hidro_verify_ssl": "Verifică certificatul SSL (Hidroelectrica)"
+        }
+      },
+      "digi_2fa_method": {
+        "title": "Verificare Digi în 2 Pași (2FA)",
+        "description": "Alege metoda prin care dorești să primești codul de verificare Digi.",
+        "data": {
+          "method_target": "Canal de verificare"
+        }
+      },
+      "digi_2fa_code": {
+        "title": "Introdu codul 2FA Digi",
+        "description": "Introdu codul de verificare primit de la Digi.",
+        "data": {
+          "code": "Cod de verificare"
+        }
+      },
+      "digi_address": {
+        "title": "Selectează adresa Digi",
+        "description": "Alege adresa de facturare pentru acest cont Digi.",
+        "data": {
+          "address_id": "Adresă facturare"
+        }
+      },
+      "email_imap": {
+        "title": "Configurare Colector Email (IMAP)",
+        "description": "Extrage automat facturile și polițele Vodafone, NN, Allianz-Țiriac din inbox. Pentru Gmail folosește un App Password.",
+        "data": {
+          "imap_preset": "Furnizor email",
+          "imap_host": "Server IMAP",
+          "imap_port": "Port IMAP",
+          "username": "Adresă email",
+          "password": "Parolă / App Password",
+          "imap_folder": "Folder IMAP",
+          "imap_lookback_days": "Perioadă scanare (zile)",
+          "imap_providers": "Furnizori de analizat din email",
+          "scan_interval_hours": "Interval actualizare (ore)"
+        }
+      },
+      "manual_provider": {
+        "title": "Adaugă Cont Facturi Manuale",
+        "description": "Creează un container local pentru facturi și polițe adăugate din dashboard.",
+        "data": {
+          "account_name": "Nume cont"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautentificare cont",
+        "description": "Sesiunea a expirat. Reintrodu credențialele pentru a relua sincronizarea.",
+        "data": {
+          "username": "Email / Utilizator",
+          "password": "Parolă"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Credențiale invalide.",
+      "cannot_connect": "Nu s-a putut stabili conexiunea cu furnizorul.",
+      "unknown": "Eroare neașteptată la validarea contului.",
+      "digi_2fa_send_failed": "Nu s-a putut trimite codul 2FA Digi.",
+      "invalid_2fa_code": "Cod de verificare invalid.",
+      "imap_host_required": "Serverul IMAP este obligatoriu."
+    },
+    "abort": {
+      "already_configured": "Acest cont este deja configurat.",
+      "hub_already_configured": "RO Bills Hub este deja configurat.",
+      "digi_2fa_unavailable": "Nu s-a putut inițializa verificarea 2FA Digi.",
+      "reauth_entry_missing": "Intrarea de configurare lipsește.",
+      "reauth_successful": "Reautentificarea a reușit."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni RO Bills",
+        "description": "Modifică intervalul de actualizare, credențialele, setările IMAP sau datele de plată.",
+        "data": {
+          "notify_service": "Serviciu de notificări",
+          "due_reminder_days": "Notificare înainte de scadență (zile)",
+          "enable_pago_shortcut": "Afișează scurtătura Pago",
+          "scan_interval_hours": "Interval actualizare (ore)",
+          "password": "Parolă nouă (lasă gol pentru a păstra parola curentă)",
+          "iban": "IBAN implicit (pentru cod QR transfer)",
+          "beneficiary": "Beneficiar implicit",
+          "payment_url": "URL portal plată implicit",
+          "payment_ref_template": "Șablon referință plată",
+          "hidro_verify_ssl": "Verifică certificatul SSL (Hidroelectrica)",
+          "digi_history_limit": "Număr facturi în istoric per adresă Digi",
+          "orange_client_id": "Suprascriere Orange Client ID (opțional)",
+          "orange_client_secret": "Suprascriere Orange Client Secret (opțional)",
+          "orange_app_version": "Suprascriere Orange App Version (opțional)",
+          "imap_host": "Server IMAP",
+          "imap_port": "Port IMAP",
+          "imap_folder": "Folder IMAP",
+          "imap_lookback_days": "Perioadă scanare (zile)",
+          "imap_providers": "Furnizori de analizat din email",
+          "account_name": "Nume cont"
+        }
+      }
+    },
+    "error": {
+      "invalid_iban": "Format sau cifră de control IBAN invalidă."
+    }
+  }
+}
